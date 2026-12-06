@@ -162,7 +162,7 @@ video URL: https://youtu.be/0SCo5mqUe_0?si=Pn9zqpFcK_TyCt0p
 
 PDF File With ScreenShoots and explanation about project: https://drive.google.com/file/d/1b50UaEZsLV9OGHwJNOIY6ty4INvNC-dQ/view?usp=drivesdk
 
-working project URL: https://fayazahmed5101.github.io/Villa-agency/
+working project URL: [https://fayazahmed5101.github.io/Villa-agency/](https://salmon-sky-01695d110.4.azurestaticapps.net/contact.html?utm_source=chatgpt.com)
 
 Azure Account ID: fayaz05012001@gmail.com
 
