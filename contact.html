@@ -163,7 +163,35 @@ https://templatemo.com/tm-591-villa-agency
               </div>
             </div>
           </form> -->
-          <iframe src="https://webchat.botframework.com/embed/villaagency-bot?s=Pd-0TwqLMN0.D5VEaz6b2rjvV45_xL2EfmXBWug7w2RAkHI6pQvU6U4" style='min-width: 200px; width: 400px; min-height: 400px;'></iframe>
+          
+<div id="villa-chat" style="width:100%; max-width:450px; height:500px; border:1px solid #eee; border-radius:12px; box-shadow:0 4px 18px rgba(0,0,0,0.08); display:flex; flex-direction:column; overflow:hidden; background:#fff;">
+
+  <div style="background:#f35525; color:white; padding:18px; font-weight:600;">
+    Villa Agency Assistant
+    <div style="font-size:12px; font-weight:400;">Ask me about our properties</div>
+  </div>
+
+  <div id="chat-messages" style="flex:1; overflow-y:auto; padding:15px; display:flex; flex-direction:column; gap:12px;">
+    <div style="background:#f3f3f3; padding:12px; border-radius:10px; align-self:flex-start; max-width:90%;">
+      Hello! Welcome to Villa Agency. How can I help you find your dream property?
+    </div>
+  </div>
+
+  <form id="chat-form" style="display:flex; gap:8px; padding:12px; border-top:1px solid #eee;">
+    <input
+      id="chat-input"
+      type="text"
+      placeholder="Ask about our properties..."
+      autocomplete="off"
+      required
+      style="flex:1; min-width:0; padding:12px; border:1px solid #ddd; border-radius:6px;"
+    >
+    <button type="submit" class="orange-button" style="border:0; padding:0 18px; cursor:pointer;">
+      Send
+    </button>
+  </form>
+
+</div>
         </div>
         <div class="col-lg-12">
           <div id="map">
