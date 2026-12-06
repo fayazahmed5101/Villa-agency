@@ -221,5 +221,71 @@ https://templatemo.com/tm-591-villa-agency
   <script src="assets/js/counter.js"></script>
   <script src="assets/js/custom.js"></script>
 
+
+  <script>
+    // Villa Agency chat: sends messages to the Static Web Apps API.
+    (function () {
+      const form = document.getElementById("chat-form");
+      const input = document.getElementById("chat-input");
+      const messages = document.getElementById("chat-messages");
+
+      if (!form || !input || !messages) return;
+
+      let conversationId = null;
+
+      function addMessage(text, sender) {
+        const bubble = document.createElement("div");
+        bubble.textContent = text;
+        bubble.style.cssText = sender === "user"
+          ? "background:#f35525;color:#fff;padding:12px;border-radius:10px;align-self:flex-end;max-width:90%;white-space:pre-wrap;"
+          : "background:#f3f3f3;color:#222;padding:12px;border-radius:10px;align-self:flex-start;max-width:90%;white-space:pre-wrap;";
+        messages.appendChild(bubble);
+        messages.scrollTop = messages.scrollHeight;
+        return bubble;
+      }
+
+      form.addEventListener("submit", async function (event) {
+        event.preventDefault();
+        const message = input.value.trim();
+        if (!message) return;
+
+        addMessage(message, "user");
+        input.value = "";
+        input.disabled = true;
+        const sendButton = form.querySelector('button[type="submit"]');
+        if (sendButton) sendButton.disabled = true;
+
+        const waiting = addMessage("Thinking...", "assistant");
+
+        try {
+          const response = await fetch("/api/chat", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              message: message,
+              conversation_id: conversationId
+            })
+          });
+
+          const data = await response.json();
+          if (!response.ok) {
+            throw new Error(data.error || "The chat service could not process your message.");
+          }
+
+          conversationId = data.conversation_id || conversationId;
+          waiting.textContent = data.reply || "I couldn't generate a reply. Please try again.";
+        } catch (error) {
+          waiting.textContent = "Sorry, I'm having trouble connecting right now. Please try again in a moment.";
+          console.error("Villa Agency chat error:", error);
+        } finally {
+          input.disabled = false;
+          if (sendButton) sendButton.disabled = false;
+          input.focus();
+          messages.scrollTop = messages.scrollHeight;
+        }
+      });
+    })();
+  </script>
+
   </body>
 </html>
